@@ -1,0 +1,20 @@
+# Dependencias base alineadas con el Diseño Metodológico (Semana 4)
+# Python recomendado: 3.11
+
+# Procesamiento de datos
+pandas==2.2.3
+numpy>=1.26,<2.1
+scikit-learn==1.5.2
+
+# PLN y modelos Zero-Shot
+transformers==4.46.3
+torch==2.5.1
+spacy>=3.7,<3.9
+
+# MLOps, trazabilidad e interfaz (etapas posteriores)
+dvc>=3.50
+mlflow>=2.16
+streamlit>=1.38
+
+# Calidad y pruebas
+pytest>=8.0
