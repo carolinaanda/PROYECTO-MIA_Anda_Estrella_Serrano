@@ -1,0 +1,63 @@
+{
+  "version": "1.0",
+  "fecha_creacion": "2026-11-25",
+  "descripcion": "Catálogo inicial v1.0 de categorías y léxicos para clasificación de solicitudes de Customer Success en Seteinfo del Ecuador C.A.",
+  "dimensiones": {
+    "tipo_de_gestion": {
+      "TG-01": {
+        "codigo": "TG-01",
+        "nombre": "Renovación contractual",
+        "hipotesis_nli": "El cliente solicita renovar, prorrogar o extender la vigencia de su contrato o suscripción.",
+        "lexico_baseline": ["renovar", "renovacion", "renovaciones", "prorroga", "prorrogar", "extender", "extension", "vencimiento", "vencer", "vigencia", "periodo contractual", "contrato anual", "adenda"],
+        "umbral_confianza_sugerido": 0.65,
+        "descripcion_control": "Incluye cambios de plazo o adendas de vigencia; no incluye nuevas licencias por separado."
+      },
+      "TG-02": {
+        "codigo": "TG-02",
+        "nombre": "Venta cruzada o incremental",
+        "hipotesis_nli": "El cliente solicita ampliar licencias, adquirir nuevos módulos o contratar servicios adicionales de Genesys Cloud o SocialHub.",
+        "lexico_baseline": ["upsell", "cross-sell", "licencias adicionales", "nuevas licencias", "ampliar licencias", "modulo adicional", "add-on", "posiciones adicionales", "adquirir", "nuevos usuarios", "crecimiento"],
+        "umbral_confianza_sugerido": 0.60,
+        "descripcion_control": "Aplica cuando se solicita adición de capacidad o nuevas herramientas fuera del contrato base."
+      },
+      "TG-03": {
+        "codigo": "TG-03",
+        "nombre": "Escalamiento",
+        "hipotesis_nli": "El cliente reporta una queja, insatisfacción, demora crítica o afectación de nivel de servicio que requiere atención prioritaria.",
+        "lexico_baseline": ["escalamiento", "escalar", "escalado", "insatisfaccion", "queja", "reclamo", "demora critica", "incumplimiento", "sla", "molestia", "afectacion grave", "impacto critico", "inconformidad"],
+        "umbral_confianza_sugerido": 0.50,
+        "descripcion_control": "Métrica de control crítico (Recall >= 0.70). Un falso negativo deteriora la retención del cliente."
+      },
+      "TG-04": {
+        "codigo": "TG-04",
+        "nombre": "Consulta funcional",
+        "hipotesis_nli": "El cliente realiza una consulta operativa, configuración, dudas sobre uso o reportes de la plataforma Genesys Cloud CX o SocialHub.",
+        "lexico_baseline": ["consulta", "duda", "funcionalidad", "como se hace", "configurar", "configuracion", "parametrizacion", "manual", "procedimiento", "comportamiento", "reporte", "dashboard", "guia"],
+        "umbral_confianza_sugerido": 0.55,
+        "descripcion_control": "Categoría mayoritaria en volumen (piso trivial del buzón)."
+      },
+      "TG-05": {
+        "codigo": "TG-05",
+        "nombre": "Solicitud de propuesta",
+        "hipotesis_nli": "El cliente solicita una cotización, propuesta técnico-comercial, costos o tarifas formales.",
+        "lexico_baseline": ["propuesta", "cotizacion", "cotizar", "oferta comercial", "presupuesto", "costos", "precio", "tarifario", "estimacion economica", "rfp", "formalizacion economica"],
+        "umbral_confianza_sugerido": 0.60,
+        "descripcion_control": "Enfocado en requerimientos comerciales formales que exigen emisión de oferta económica."
+      }
+    },
+    "urgencia": {
+      "Alta": {
+        "lexico": ["urgente", "emergencia", "critico", "prioridad alta", "impacto total", "caido", "produccion", "inmediato", "asap", "urgencia"],
+        "tiempo_respuesta_max_horas": 2
+      },
+      "Media": {
+        "lexico": ["pronta respuesta", "seguimiento", "necesario", "requerimiento", "revision", "coordinar"],
+        "tiempo_respuesta_max_horas": 24
+      },
+      "Baja": {
+        "lexico": ["cuando puedan", "informativo", "consulta", "duda", "saludos", "gracias"],
+        "tiempo_respuesta_max_horas": 72
+      }
+    }
+  }
+}

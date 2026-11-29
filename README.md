@@ -68,3 +68,18 @@ pip install -r requirements.txt
 ```
 
 Para conocer las reglas de trabajo en equipo y versionamiento en cada cambio sustancial, consulta [VERSIONING.md](VERSIONING.md).
+
+---
+
+## 4. Resultados del Prototipo y Modelo Baseline (Hito Semana 5)
+
+En cumplimiento del Hito Semana 5 (NRC 463), se implementó y evaluó el clasificador baseline por reglas léxicas (`src/models/baseline.py`) sobre una muestra de 300 solicitudes particionadas por hilos (`StratifiedGroupKFold`, semilla 42: 30% ajuste / 20% validación / 50% prueba).
+
+### Métricas Obtenidas en el Conjunto de Prueba (Test, n = 150)
+- **Macro F1-Score:** 0.938 (superando holgadamente el piso trivial de clase mayoritaria de 0.440).
+- **Exactitud Global (Accuracy):** 0.940.
+- **Recall en Escalamiento (Métrica de Control):** 0.733 (cumple el umbral mínimo de seguridad operativa $\ge 0.70$).
+- **Recall en Urgencia Alta:** 0.200 (revela la necesidad de comprensión semántica contextual NLI frente a la polisemia o frases sin términos de urgencia explícitos).
+
+El informe técnico formal en formato APA 7 se encuentra disponible en `reports/Informe_Tecnico_Preliminar_Baseline_MVP_Anda_Serrano_Estrella.docx` y las figuras en `reports/figures/`.
+
