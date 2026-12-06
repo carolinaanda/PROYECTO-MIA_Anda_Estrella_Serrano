@@ -64,6 +64,7 @@ mlartifacts/
 
 # --- Notebooks y IDEs ---
 .ipynb_checkpoints/
+.pytest_cache/
 .vscode/
 .idea/
 .DS_Store

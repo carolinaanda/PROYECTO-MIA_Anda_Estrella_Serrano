@@ -1,0 +1,105 @@
+{
+  "version": "1.1",
+  "fecha_actualizacion": "2026-12-06",
+  "descripcion": "Catálogo v1.1 ajustado (Experimentos E2/E3/E5): incorpora hipótesis NLI concisas sin sesgo sintáctico, léxico ampliado para reglas de respaldo y umbral calibrado en validación.",
+  "plantilla_hipotesis_tg": "Este correo trata sobre {}.",
+  "plantilla_hipotesis_urgencia": "Este mensaje expresa {}.",
+  "etiqueta_revision_manual": "Otra / Revisión manual",
+  "umbral_confianza_global_validado": 0.45,
+  "dimensiones": {
+    "tipo_de_gestion": {
+      "TG-01": {
+        "codigo": "TG-01",
+        "nombre": "Renovación contractual",
+        "hipotesis_nli": "renovar o extender la vigencia de un contrato actual",
+        "lexico_baseline": [
+          "renovar", "renovacion", "renovaciones", "prorroga", "prorrogar",
+          "extender", "extension", "vencimiento", "vencer", "vigencia",
+          "periodo contractual", "contrato anual", "adenda", "por vencer",
+          "continuidad del contrato"
+        ],
+        "umbral_confianza_sugerido": 0.45,
+        "descripcion_control": "Incluye prórrogas, vigencias y adendas; no incluye nuevas licencias aisladas."
+      },
+      "TG-02": {
+        "codigo": "TG-02",
+        "nombre": "Venta cruzada o incremental",
+        "hipotesis_nli": "comprar licencias adicionales o módulos nuevos",
+        "lexico_baseline": [
+          "upsell", "cross-sell", "licencias adicionales", "nuevas licencias",
+          "ampliar licencias", "modulo adicional", "add-on", "posiciones adicionales",
+          "adquirir", "nuevos usuarios", "crecimiento", "crecimiento de posiciones",
+          "contratar nuevos usuarios", "incorporar transcripcion"
+        ],
+        "umbral_confianza_sugerido": 0.45,
+        "descripcion_control": "Expansión de capacidad o contratación de módulos complementarios en Genesys/SocialHub."
+      },
+      "TG-03": {
+        "codigo": "TG-03",
+        "nombre": "Escalamiento",
+        "hipotesis_nli": "una queja, reclamo o problema urgente de servicio",
+        "lexico_baseline": [
+          "escalamiento", "escalar", "escalado", "escalamos", "insatisfaccion",
+          "queja", "reclamo", "demora critica", "incumplimiento", "sla",
+          "molestia", "afectacion grave", "impacto critico", "inconformidad",
+          "interrupcion continua", "servicio caido"
+        ],
+        "umbral_confianza_sugerido": 0.35,
+        "descripcion_control": "Métrica de control crítico (Recall >= 0.70). Se prioriza detectar reclamos e inconformidades."
+      },
+      "TG-04": {
+        "codigo": "TG-04",
+        "nombre": "Consulta funcional",
+        "hipotesis_nli": "una duda operativa, consulta técnica o coordinación rutinaria",
+        "lexico_baseline": [
+          "consulta", "duda", "funcionalidad", "como se hace", "configurar",
+          "configuracion", "parametrizar", "parametrizacion", "manual", "procedimiento",
+          "comportamiento", "reporte", "dashboard", "guia"
+        ],
+        "umbral_confianza_sugerido": 0.45,
+        "descripcion_control": "Categoría mayoritaria en volumen (piso trivial del buzón)."
+      },
+      "TG-05": {
+        "codigo": "TG-05",
+        "nombre": "Solicitud de propuesta",
+        "hipotesis_nli": "una cotización, presupuesto o propuesta comercial de precios",
+        "lexico_baseline": [
+          "propuesta", "cotizacion", "cotizar", "oferta comercial", "presupuesto",
+          "costos", "precio", "tarifario", "estimacion economica", "rfp",
+          "formalizacion economica"
+        ],
+        "umbral_confianza_sugerido": 0.45,
+        "descripcion_control": "Requerimientos de valoración económica o emisión de ofertas formales."
+      }
+    },
+    "urgencia": {
+      "Alta": {
+        "hipotesis_nli": "una emergencia crítica o reclamo que exige solución hoy mismo",
+        "lexico": [
+          "urgente", "emergencia", "critico", "critica", "prioridad alta",
+          "impacto total", "impacto critico", "caido", "produccion", "inmediato",
+          "asap", "urgencia", "demora critica", "incumplimiento", "reclamo formal",
+          "interrupcion continua", "si no se resuelve hoy"
+        ],
+        "tiempo_respuesta_max_horas": 2
+      },
+      "Media": {
+        "hipotesis_nli": "una gestión comercial o seguimiento planificado de prioridad media",
+        "lexico": [
+          "pronta respuesta", "seguimiento", "necesario", "requerimiento",
+          "revision", "coordinar", "por vencer", "vencimiento", "prorroga",
+          "cotizacion", "presupuesto"
+        ],
+        "tiempo_respuesta_max_horas": 24
+      },
+      "Baja": {
+        "hipotesis_nli": "una consulta informativa de rutina sin prisa ni urgencia",
+        "lexico": [
+          "cuando puedan", "cuando sea posible", "informativo", "consulta",
+          "duda", "saludos", "gracias", "manual", "procedimiento"
+        ],
+        "tiempo_respuesta_max_horas": 72
+      }
+    }
+  }
+}

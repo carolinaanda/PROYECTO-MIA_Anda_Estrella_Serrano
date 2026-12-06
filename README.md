@@ -9,23 +9,13 @@
 
 ## 1. Análisis del Proyecto y Contexto
 
-El proyecto aborda la clasificación automática de solicitudes entrantes al buzón del área de **Customer Success (CSM)** de Seteinfo del Ecuador C.A., utilizando modelos preentrenados de **Procesamiento de Lenguaje Natural (PLN) de clasificación zero-shot** (inferencia de lenguaje natural), sin requerir grandes volúmenes de datos etiquetados para entrenamiento.
+El proyecto aborda la clasificación automática de solicitudes entrantes al buzón del área de **Customer Success (CSM)** de Seteinfo del Ecuador C.A. en cinco categorías de gestión (*Consulta funcional*, *Renovación contractual*, *Solicitud de propuesta*, *Venta cruzada o incremental*, *Escalamiento*) y nivel de urgencia (*Alta*, *Media*, *Baja*), combinando reglas determinísticas y **Procesamiento de Lenguaje Natural (PLN) Zero-Shot NLI** (`MoritzLaurer/mDeBERTa-v3-base-mnli-xnli`) sin requerir grandes históricos etiquetados.
 
 ### Características clave del problema y los datos
-- **Fuente actual (`data/raw/perfil_buzon_CS.csv`):** Exportación anonimizada del perfil del buzón (3 de agosto al 30 de octubre de 2026), con **1 646 mensajes** agrupados en **500 hilos** (17 columnas de metadatos: `id_mensaje`, `id_hilo`, `fecha`, `hora`, `remitente`, `cliente`, `es_automatico`, `es_respuesta_o_reenvio`, `largo_asunto`, `largo_cuerpo`, `tiene_adjuntos`, entre otras).
-- **Unidad de análisis y partición:** La partición de conjuntos (**30 % ajuste / 20 % validación / 50 % prueba**, `StratifiedGroupKFold`, semilla `42`) se realiza **por hilo** (`id_hilo`) y nunca por mensaje, para evitar fuga de datos por texto citado repetido.
-- **Categorías (Catálogo v1.0):** Renovación, Venta cruzada, Escalamiento, Consulta funcional y Solicitud de propuesta (más nivel de urgencia).
-- **Métrica principal y control:** `F1 macro` (por desbalance de clases) y `Recall` en *Escalamiento* / urgencia alta ($\ge 0.70$) como métrica de control, con cobertura operativa objetivo $\ge 85\%$.
-- **Cumplimiento y privacidad (LOPD / NDA):** Los documentos académicos y anexos se mantienen fuera del repositorio. Futuros datasets con contenido textual anonimizado se gestionarán con **DVC** fuera de GitHub.
-
-### Flujo Metodológico (7 etapas)
-1. **Ingesta y validación de esquema** (`pandas`, DVC)
-2. **Análisis Exploratorio de Datos (EDA)** (`pandas`)
-3. **Limpieza y anonimización** (`regex`, `spaCy`)
-4. **Etiquetado y partición por hilo** (`scikit-learn`)
-5. **Configuración de catálogo v1.0 y léxico baseline** (`configs/`)
-6. **Clasificación baseline léxico y modelos zero-shot** (`mDeBERTa-v3-base-mnli-xnli`, `xlm-roberta-large-xnli`)
-7. **Evaluación, registro (MLflow) e interfaz CSM (Streamlit)**
+- **Fuente (`data/raw/perfil_buzon_CS.csv`):** Exportación anonimizada del perfil del buzón (3 de agosto al 30 de octubre de 2026), con **1 646 mensajes** agrupados en **500 hilos** (17 columnas de metadatos).
+- **Partición libre de fuga (*Zero-Leakage*):** Muestra representativa de 300 solicitudes particionada estrictamente **por hilo (`id_hilo`)** mediante `StratifiedGroupKFold` (semilla `42`): **30 % ajuste (`n=90`) / 20 % validación (`n=60`) / 50 % prueba (`n=150`)**.
+- **Métricas y control:** `Macro F1` como métrica principal; `Recall` en *Escalamiento* y *Urgencia Alta* ($\ge 0.70$) como control operativo manteniendo cobertura $\ge 85\%$ y bajas falsas alarmas.
+- **Cumplimiento LOPD / NDA:** Preprocesamiento con anonimización previa (`[CORREO]`, `[TELEFONO]`, `[ID_FISCAL]`, `[CONTRATO]`) y ejecución 100 % local del modelo sin enviar datos a APIs externas. Documentos académicos excluidos mediante `.gitignore`.
 
 ---
 
@@ -33,53 +23,70 @@ El proyecto aborda la clasificación automática de solicitudes entrantes al buz
 
 ```text
 PROYECTO-MIA_Anda_Estrella_Serrano/
-├── configs/                # Configuraciones, catálogo de categorías y parámetros
+├── configs/
+│   ├── catalogo_v1.0.json          # Catálogo inicial (Baseline S5)
+│   └── catalogo_v1.1.json          # Catálogo ajustado con hipótesis NLI concisas y umbrales
 ├── data/
-│   ├── raw/                # Datos crudos (actualmente perfil_buzon_CS.csv)
-│   ├── processed/          # Datos limpios, anonimizados y particionados (ignorados en Git)
-│   └── catalog/            # Versiones del catálogo de categorías y léxicos
-├── notebooks/              # Notebooks exploratorios (EDA, prototipos)
+│   ├── raw/perfil_buzon_CS.csv     # Metadatos anonimizados del buzón
+│   ├── processed/                  # Evaluaciones y cachés locales (ignorados en Git)
+│   └── catalog/
+├── notebooks/
+│   ├── ejecutar_evaluacion_baseline.py      # Pipeline experimental S5 (V1)
+│   ├── ejecutar_ajustes_y_validacion_s6.py  # Comparación V1-V2-V3 y validación estadística S6
+│   └── generar_informe_s6_word.py           # Generador de entregable APA 7 (S6)
+├── reports/
+│   ├── figuras/ & figures/         # Gráficos APA 7 en alta resolución (300 DPI)
+│   └── resultados_estadisticos_s6.json      # Métricas, IC 95% Bootstrap, CV 5-Fold y McNemar
 ├── src/
-│   ├── data/               # Ingesta, limpieza, anonimización y partición por hilo
-│   ├── models/             # Baseline léxico y clasificadores zero-shot
-│   └── evaluation/         # Métricas, matriz de confusión, análisis de errores
-├── tests/                  # Pruebas unitarias (pytest)
-├── .gitignore              # Exclusión de documentos, PDFs/DOCX y datos sensibles
-├── CHANGELOG.md            # Registro histórico de cambios sustanciales y hitos
-├── README.md               # Documentación general del proyecto
-├── requirements.txt        # Dependencias reproducibles (Python 3.11)
-└── VERSIONING.md           # Guía de control de versiones (Git, commits y tags)
+│   ├── data/preprocessing.py       # Limpieza HTML/citas/firmas, anonimización y validación CSV
+│   ├── models/baseline.py          # V1: Clasificador léxico determinístico
+│   ├── models/zeroshot.py          # V2: Clasificador Zero-Shot NLI (mDeBERTa-v3)
+│   ├── models/hybrid.py            # V3: Arquitectura híbrida calibrada (Reglas + NLI)
+│   └── evaluation/validation.py    # Bootstrap IC 95%, CV 5-Fold, McNemar y calibración
+├── tests/
+│   └── test_robustness.py          # Pruebas unitarias de robustez ante entradas inesperadas
+├── .gitignore                      # Exclusión de documentos (.docx/.pdf), .venv y datos sensibles
+├── CHANGELOG.md                    # Bitácora histórica de cambios y versiones
+├── README.md                       # Documentación técnica y guía de ejecución
+├── requirements.txt                # Dependencias reproducibles
+└── VERSIONING.md                   # Flujo de control de versiones (Conventional Commits + tags)
 ```
-
-> **Nota sobre documentos y anexos:** Los entregables académicos, rúbricas, propuestas y materiales de clase se almacenan localmente fuera del repositorio (en `DOCUMENTOS_PROYECTO_MIA/`) y están bloqueados en `.gitignore`.
 
 ---
 
-## 3. Configuración Inicial del Entorno
+## 3. Dependencias e Instrucciones de Ejecución
 
-Se recomienda **Python 3.11**:
+Se recomienda **Python 3.11 o 3.12** en entorno virtual aislado:
 
-```bash
+```powershell
+# 1. Crear y activar entorno virtual
 python -m venv .venv
-# En Windows PowerShell:
 .\.venv\Scripts\Activate.ps1
 
+# 2. Instalar dependencias (CPU PyTorch + Transformers + Scikit-Learn + Pytest)
+pip install torch --index-url https://download.pytorch.org/whl/cpu
 pip install -r requirements.txt
+
+# 3. Ejecutar pruebas unitarias de robustez (6 pruebas automatizadas)
+python -m pytest tests/test_robustness.py -v
+
+# 4. Ejecutar comparación controlada V1-V2-V3, validación estadística y gráficos APA 7
+python notebooks/ejecutar_ajustes_y_validacion_s6.py
 ```
 
-Para conocer las reglas de trabajo en equipo y versionamiento en cada cambio sustancial, consulta [VERSIONING.md](VERSIONING.md).
+Para consultar las reglas de control de versiones del equipo, revisa [VERSIONING.md](VERSIONING.md).
 
 ---
 
-## 4. Resultados del Prototipo y Modelo Baseline (Hito Semana 5)
+## 4. Resultados de Validación y Evolución del Prototipo
 
-En cumplimiento del Hito Semana 5 (NRC 463), se implementó y evaluó el clasificador baseline por reglas léxicas (`src/models/baseline.py`) sobre una muestra de 300 solicitudes particionadas por hilos (`StratifiedGroupKFold`, semilla 42: 30% ajuste / 20% validación / 50% prueba).
+### Hito Semana 6 (`v0.3.0-semana6`) — Comparación sobre Prueba (`n = 150`, misma partición S5)
 
-### Métricas Obtenidas en el Conjunto de Prueba (Test, n = 150)
-- **Macro F1-Score:** 0.938 (superando holgadamente el piso trivial de clase mayoritaria de 0.440).
-- **Exactitud Global (Accuracy):** 0.940.
-- **Recall en Escalamiento (Métrica de Control):** 0.733 (cumple el umbral mínimo de seguridad operativa $\ge 0.70$).
-- **Recall en Urgencia Alta:** 0.200 (revela la necesidad de comprensión semántica contextual NLI frente a la polisemia o frases sin términos de urgencia explícitos).
+| Versión (Umbral Validado) | Macro F1 [IC 95 %] | CV 5-Fold (Media ± DE) | Recall Esc. [IC 95 %] (FA) | Recall Urg. Alta [IC 95 %] (FA) | Cobertura |
+|---|---|---|---|---|---|
+| **V1: Baseline Léxico S5** | 0.938 [0.889–0.974] | 0.848 ± 0.126 | 0.733 [0.50–0.93] (0) | 0.200 [0.07–0.36] (0) | 100.0 % |
+| **V2: Zero-Shot NLI Puro** ($\tau=0.40$) | 0.635 [0.543–0.708] | 0.617 ± 0.045 | 0.933 [0.79–1.00] (8) | 0.600 [0.40–0.77] (29) | 90.0 % |
+| **V3: Híbrido Calibrado** ($\tau_{rev}=0.45$, $\tau_{urg}=0.90$) | **0.905** [0.859–0.940] | **0.909 ± 0.036** | **1.000** [1.00–1.00] (2) | **0.333** [0.17–0.50] (0) | **96.0 %** |
 
-El informe técnico formal en formato APA 7 se encuentra disponible en `reports/Informe_Tecnico_Preliminar_Baseline_MVP_Anda_Serrano_Estrella.docx` y las figuras en `reports/figures/`.
-
+* **Hallazgos estadísticos clave:** La arquitectura híbrida **V3** rescata el **100 % de los escalamientos** (vs. 73.3 % en V1) con solo 2 falsas alarmas (`Precisión = 0.882`), incrementa significativamente el **Recall de Urgencia Alta** (+13.3 pp, $\Delta$ IC 95 % $[+0.032, +0.250]$) con **0 falsas alarmas** (frente a 29 de V2), y reduce **3.5 veces la desviación estándar** entre pliegues en CV 5-Fold (`0.036` vs `0.126` en V1).
+* **Robustez verificada:** `6/6` pruebas unitarias aprobadas en [tests/test_robustness.py](tests/test_robustness.py) (entradas vacías/NaN, formatos CSV alternativos, anonimización LOPDP y derivación a `"Otra / Revisión manual"`).

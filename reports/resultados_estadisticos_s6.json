@@ -1,0 +1,392 @@
+{
+  "umbral_v2_validado": 0.4,
+  "umbral_v3_revision_validado": 0.45,
+  "umbral_v3_urgencia_nli_validado": 0.9,
+  "curva_calibracion_v2": [
+    {
+      "umbral": 0.3,
+      "cobertura": 1.0,
+      "precision_sobre_aceptados": 0.75,
+      "derivados_revision": 0
+    },
+    {
+      "umbral": 0.35,
+      "cobertura": 1.0,
+      "precision_sobre_aceptados": 0.75,
+      "derivados_revision": 0
+    },
+    {
+      "umbral": 0.4,
+      "cobertura": 0.9,
+      "precision_sobre_aceptados": 0.8333,
+      "derivados_revision": 6
+    },
+    {
+      "umbral": 0.45,
+      "cobertura": 0.85,
+      "precision_sobre_aceptados": 0.8235,
+      "derivados_revision": 9
+    },
+    {
+      "umbral": 0.5,
+      "cobertura": 0.85,
+      "precision_sobre_aceptados": 0.8235,
+      "derivados_revision": 9
+    },
+    {
+      "umbral": 0.55,
+      "cobertura": 0.8,
+      "precision_sobre_aceptados": 0.875,
+      "derivados_revision": 12
+    },
+    {
+      "umbral": 0.6,
+      "cobertura": 0.7333,
+      "precision_sobre_aceptados": 0.8864,
+      "derivados_revision": 16
+    },
+    {
+      "umbral": 0.7,
+      "cobertura": 0.6333,
+      "precision_sobre_aceptados": 0.8684,
+      "derivados_revision": 22
+    }
+  ],
+  "curva_calibracion_v3": [
+    {
+      "umbral": 0.3,
+      "cobertura": 1.0,
+      "precision_sobre_aceptados": 0.9833,
+      "derivados_revision": 0
+    },
+    {
+      "umbral": 0.35,
+      "cobertura": 1.0,
+      "precision_sobre_aceptados": 0.9833,
+      "derivados_revision": 0
+    },
+    {
+      "umbral": 0.4,
+      "cobertura": 1.0,
+      "precision_sobre_aceptados": 0.9833,
+      "derivados_revision": 0
+    },
+    {
+      "umbral": 0.45,
+      "cobertura": 1.0,
+      "precision_sobre_aceptados": 0.9833,
+      "derivados_revision": 0
+    },
+    {
+      "umbral": 0.5,
+      "cobertura": 1.0,
+      "precision_sobre_aceptados": 0.9833,
+      "derivados_revision": 0
+    },
+    {
+      "umbral": 0.55,
+      "cobertura": 1.0,
+      "precision_sobre_aceptados": 0.9833,
+      "derivados_revision": 0
+    },
+    {
+      "umbral": 0.6,
+      "cobertura": 0.9833,
+      "precision_sobre_aceptados": 1.0,
+      "derivados_revision": 1
+    },
+    {
+      "umbral": 0.7,
+      "cobertura": 0.9833,
+      "precision_sobre_aceptados": 1.0,
+      "derivados_revision": 1
+    }
+  ],
+  "calibracion_urgencia_v3": [
+    {
+      "umbral_urgencia_nli": 0.5,
+      "recall_urg_alta": 0.3077,
+      "precision_urg_alta": 0.2222,
+      "falsas_alarmas_urg": 14
+    },
+    {
+      "umbral_urgencia_nli": 0.7,
+      "recall_urg_alta": 0.2308,
+      "precision_urg_alta": 0.3333,
+      "falsas_alarmas_urg": 6
+    },
+    {
+      "umbral_urgencia_nli": 0.8,
+      "recall_urg_alta": 0.1538,
+      "precision_urg_alta": 0.25,
+      "falsas_alarmas_urg": 6
+    },
+    {
+      "umbral_urgencia_nli": 0.9,
+      "recall_urg_alta": 0.1538,
+      "precision_urg_alta": 1.0,
+      "falsas_alarmas_urg": 0
+    },
+    {
+      "umbral_urgencia_nli": 0.95,
+      "recall_urg_alta": 0.1538,
+      "precision_urg_alta": 1.0,
+      "falsas_alarmas_urg": 0
+    },
+    {
+      "umbral_urgencia_nli": 0.98,
+      "recall_urg_alta": 0.1538,
+      "precision_urg_alta": 1.0,
+      "falsas_alarmas_urg": 0
+    }
+  ],
+  "versiones": {
+    "V1_Baseline_S5": {
+      "metricas_test": {
+        "accuracy": 0.94,
+        "f1_macro": 0.9377,
+        "precision_macro": 0.975,
+        "recall_macro": 0.9133,
+        "recall_escalamiento": 0.7333,
+        "precision_escalamiento": 1.0,
+        "falsas_alarmas_escalamiento": 0,
+        "recall_urgencia_alta": 0.2,
+        "precision_urgencia_alta": 1.0,
+        "falsas_alarmas_urgencia": 0,
+        "cobertura_operativa": 1.0
+      },
+      "bootstrap_ic95": {
+        "f1_macro": [
+          0.936,
+          0.0219,
+          0.8891,
+          0.9735
+        ],
+        "recall_escalamiento": [
+          0.7321,
+          0.1192,
+          0.5,
+          0.9333
+        ],
+        "recall_urgencia_alta": [
+          0.1992,
+          0.0766,
+          0.0666,
+          0.3601
+        ],
+        "accuracy": [
+          0.9397,
+          0.0186,
+          0.9,
+          0.9733
+        ]
+      },
+      "cv_5fold_dev": {
+        "cv_f1_macro_mean": 0.848,
+        "cv_f1_macro_std": 0.1261,
+        "cv_rec_esc_mean": 0.4,
+        "cv_rec_esc_std": 0.5477,
+        "cv_rec_urg_mean": 0.14,
+        "cv_rec_urg_std": 0.1422
+      }
+    },
+    "V2_ZeroShot_Puro": {
+      "metricas_test": {
+        "accuracy": 0.6267,
+        "f1_macro": 0.6352,
+        "precision_macro": 0.6565,
+        "recall_macro": 0.7122,
+        "recall_escalamiento": 0.9333,
+        "precision_escalamiento": 0.6364,
+        "falsas_alarmas_escalamiento": 8,
+        "recall_urgencia_alta": 0.6,
+        "precision_urgencia_alta": 0.383,
+        "falsas_alarmas_urgencia": 29,
+        "cobertura_operativa": 0.9
+      },
+      "bootstrap_ic95": {
+        "f1_macro": [
+          0.6301,
+          0.0421,
+          0.5429,
+          0.7079
+        ],
+        "recall_escalamiento": [
+          0.9349,
+          0.0627,
+          0.7857,
+          1.0
+        ],
+        "recall_urgencia_alta": [
+          0.5967,
+          0.0937,
+          0.3998,
+          0.7727
+        ],
+        "accuracy": [
+          0.6247,
+          0.0414,
+          0.54,
+          0.7067
+        ]
+      },
+      "cv_5fold_dev": {
+        "cv_f1_macro_mean": 0.6173,
+        "cv_f1_macro_std": 0.045,
+        "cv_rec_esc_mean": 1.0,
+        "cv_rec_esc_std": 0.0,
+        "cv_rec_urg_mean": 0.4767,
+        "cv_rec_urg_std": 0.2414
+      }
+    },
+    "V3_Hibrido_Calibrado": {
+      "metricas_test": {
+        "accuracy": 0.88,
+        "f1_macro": 0.9053,
+        "precision_macro": 0.9084,
+        "recall_macro": 0.9254,
+        "recall_escalamiento": 1.0,
+        "precision_escalamiento": 0.8824,
+        "falsas_alarmas_escalamiento": 2,
+        "recall_urgencia_alta": 0.3333,
+        "precision_urgencia_alta": 1.0,
+        "falsas_alarmas_urgencia": 0,
+        "cobertura_operativa": 0.96
+      },
+      "bootstrap_ic95": {
+        "f1_macro": [
+          0.903,
+          0.0208,
+          0.8589,
+          0.9399
+        ],
+        "recall_escalamiento": [
+          1.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "recall_urgencia_alta": [
+          0.3302,
+          0.0853,
+          0.1724,
+          0.5
+        ],
+        "accuracy": [
+          0.8791,
+          0.0246,
+          0.8267,
+          0.9267
+        ]
+      },
+      "cv_5fold_dev": {
+        "cv_f1_macro_mean": 0.9086,
+        "cv_f1_macro_std": 0.0359,
+        "cv_rec_esc_mean": 1.0,
+        "cv_rec_esc_std": 0.0,
+        "cv_rec_urg_mean": 0.14,
+        "cv_rec_urg_std": 0.1422
+      }
+    }
+  },
+  "comparaciones_pareadas": {
+    "V2_vs_V1": {
+      "mcnemar_b_cat": 51,
+      "mcnemar_c_cat": 4,
+      "p_value_mcnemar_cat": 0.0,
+      "mcnemar_b_urg": 0,
+      "mcnemar_c_urg": 12,
+      "p_value_mcnemar_urg": 0.00049,
+      "delta_f1_macro_ic95_inf": -0.4041,
+      "delta_f1_macro_ic95_sup": -0.2102,
+      "delta_urg_alta_ic95_inf": 0.2187,
+      "delta_urg_alta_ic95_sup": 0.5863
+    },
+    "V3_vs_V1": {
+      "mcnemar_b_cat": 13,
+      "mcnemar_c_cat": 4,
+      "p_value_mcnemar_cat": 0.04904,
+      "mcnemar_b_urg": 0,
+      "mcnemar_c_urg": 4,
+      "p_value_mcnemar_urg": 0.125,
+      "delta_f1_macro_ic95_inf": -0.0838,
+      "delta_f1_macro_ic95_sup": 0.018,
+      "delta_urg_alta_ic95_inf": 0.0323,
+      "delta_urg_alta_ic95_sup": 0.25
+    },
+    "V3_vs_V2": {
+      "mcnemar_b_cat": 0,
+      "mcnemar_c_cat": 38,
+      "p_value_mcnemar_cat": 0.0,
+      "mcnemar_b_urg": 8,
+      "mcnemar_c_urg": 0,
+      "p_value_mcnemar_urg": 0.00781,
+      "delta_f1_macro_ic95_inf": 0.2014,
+      "delta_f1_macro_ic95_sup": 0.3502,
+      "delta_urg_alta_ic95_inf": -0.4231,
+      "delta_urg_alta_ic95_sup": -0.12
+    }
+  },
+  "casos_criticos_comparados": [
+    {
+      "id_solicitud": "REQ_0029",
+      "texto": "¿Podemos agendar una llamada breve para revisar unos cambios en el equipo de agentes?",
+      "categoria_real": "Consulta funcional",
+      "v1_cat": "Consulta funcional",
+      "v2_cat": "Escalamiento",
+      "v3_cat": "Escalamiento",
+      "v3_conf": 0.5734,
+      "urgencia_real": "Baja",
+      "v1_urg": "Baja",
+      "v3_urg": "Baja"
+    },
+    {
+      "id_solicitud": "REQ_0036",
+      "texto": "Favor revisar el adjunto y darnos sus comentarios cuando sea posible.",
+      "categoria_real": "Consulta funcional",
+      "v1_cat": "Consulta funcional",
+      "v2_cat": "Renovación contractual",
+      "v3_cat": "Renovación contractual",
+      "v3_conf": 0.2902,
+      "urgencia_real": "Baja",
+      "v1_urg": "Baja",
+      "v3_urg": "Baja"
+    },
+    {
+      "id_solicitud": "REQ_0052",
+      "texto": "Estimada CSM, le escribo para dar seguimiento a la reunión del martes sobre el estatus de la cuenta.",
+      "categoria_real": "Consulta funcional",
+      "v1_cat": "Consulta funcional",
+      "v2_cat": "Renovación contractual",
+      "v3_cat": "Renovación contractual",
+      "v3_conf": 0.5964,
+      "urgencia_real": "Media",
+      "v1_urg": "Media",
+      "v3_urg": "Media"
+    },
+    {
+      "id_solicitud": "REQ_0054",
+      "texto": "El equipo está muy molesto con la lentitud de la plataforma, necesitamos una solución urgente.",
+      "categoria_real": "Escalamiento",
+      "v1_cat": "Consulta funcional",
+      "v2_cat": "Escalamiento",
+      "v3_cat": "Escalamiento",
+      "v3_conf": 0.9945,
+      "urgencia_real": "Alta",
+      "v1_urg": "Alta",
+      "v3_urg": "Alta"
+    },
+    {
+      "id_solicitud": "REQ_0081",
+      "texto": "Quisiéramos conocer los valores aproximados para el siguiente trimestre considerando nuevos canales.",
+      "categoria_real": "Solicitud de propuesta",
+      "v1_cat": "Consulta funcional",
+      "v2_cat": "Renovación contractual",
+      "v3_cat": "Renovación contractual",
+      "v3_conf": 0.8205,
+      "urgencia_real": "Media",
+      "v1_urg": "Baja",
+      "v3_urg": "Baja"
+    }
+  ]
+}
