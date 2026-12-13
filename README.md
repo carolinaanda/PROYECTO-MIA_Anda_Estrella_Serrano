@@ -72,6 +72,9 @@ python -m pytest tests/test_robustness.py -v
 
 # 4. Ejecutar comparación controlada V1-V2-V3, validación estadística y gráficos APA 7
 python notebooks/ejecutar_ajustes_y_validacion_s6.py
+
+# 5. Ejecutar análisis de explicabilidad (SHAP, LIME, contrafactual) y auditoría de equidad
+python notebooks/ejecutar_explicabilidad_s7.py
 ```
 
 Para consultar las reglas de control de versiones del equipo, revisa [VERSIONING.md](VERSIONING.md).
@@ -90,3 +93,8 @@ Para consultar las reglas de control de versiones del equipo, revisa [VERSIONING
 
 * **Hallazgos estadísticos clave:** La arquitectura híbrida **V3** rescata el **100 % de los escalamientos** (vs. 73.3 % en V1) con solo 2 falsas alarmas (`Precisión = 0.882`), incrementa significativamente el **Recall de Urgencia Alta** (+13.3 pp, $\Delta$ IC 95 % $[+0.032, +0.250]$) con **0 falsas alarmas** (frente a 29 de V2), y reduce **3.5 veces la desviación estándar** entre pliegues en CV 5-Fold (`0.036` vs `0.126` en V1).
 * **Robustez verificada:** `6/6` pruebas unitarias aprobadas en [tests/test_robustness.py](tests/test_robustness.py) (entradas vacías/NaN, formatos CSV alternativos, anonimización LOPDP y derivación a `"Otra / Revisión manual"`).
+
+### Hito Semana 7 (`v0.4.0-semana7`) — Interpretabilidad (SHAP/LIME), Equidad y Model Card
+* **SHAP Global (fidelidad 97.33 %):** Identifica como impulsores principales términos comerciales legítimos (`cotizacion`, `solicitamos`, `licencias`, `adicionales`) y detecta como proxy de saludo el nombre propio `carolina` (`0.0605`).
+* **LIME Local y Contrafactual:** En `REQ_0054`, LIME sobre `mDeBERTa-v3` confirma la sensibilidad semántica a `urgente (+0.255)`, `solución (+0.183)` y `molesto (+0.048)`. En `REQ_0081`, revela el atajo temporal `trimestre (+0.209)` que empujaba erróneamente hacia *Renovación contractual*.
+* **Auditoría de Equidad:** Brecha de `0.0368` en Macro F1 entre cuentas Top-5 (`0.934`) y resto de cuentas (`0.897`), manteniendo `1.000` de Recall en *Escalamiento* en ambos segmentos.

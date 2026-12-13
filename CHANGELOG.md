@@ -3,6 +3,16 @@
 Todos los cambios sustanciales de este proyecto se documentan en este archivo.  
 El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/) y sigue [Semantic Versioning](https://semver.org/lang/es/).
 
+## [0.4.0-semana7] - 2026-12-13
+
+### Agregado
+- Módulo de explicabilidad multinivel y auditoría de equidad (`src/evaluation/explainability.py`): SHAP global/local (surrogado TF-IDF de alta fidelidad), LIME local sobre `mDeBERTa-v3` y análisis por segmento de cliente.
+- Script reproducible `notebooks/ejecutar_explicabilidad_s7.py`, resultados en `reports/resultados_explicabilidad_s7.json` y figuras APA 7 (`figura1_s7_shap_lime.png`, `figura2_s7_equidad_segmentos.png`).
+- Generador e informe técnico Word APA 7 de Semana 7 (2 páginas con Model Card integrada y evaluación ética) en `DOCUMENTOS_PROYECTO_MIA/SEMANAS/Semana 7/Informe_Tecnico_Explicabilidad_Etica_S7_Anda_Serrano_Estrella.docx`.
+
+### Cambiado
+- `README.md` y `requirements.txt` actualizados con `shap`, `lime`, instrucciones de ejecución y hallazgos de interpretabilidad y equidad (Semana 7).
+
 ## [0.3.0-semana6] - 2026-12-06
 
 ### Agregado

@@ -1,0 +1,214 @@
+{
+  "fidelidad_surrogado_shap": 0.9733,
+  "shap_global_top10": [
+    {
+      "variable": "cotizacion",
+      "importancia_shap": 0.0992
+    },
+    {
+      "variable": "solicitamos",
+      "importancia_shap": 0.0805
+    },
+    {
+      "variable": "necesitamos",
+      "importancia_shap": 0.076
+    },
+    {
+      "variable": "licencias",
+      "importancia_shap": 0.0689
+    },
+    {
+      "variable": "adicionales",
+      "importancia_shap": 0.0676
+    },
+    {
+      "variable": "gerencia",
+      "importancia_shap": 0.0621
+    },
+    {
+      "variable": "carolina",
+      "importancia_shap": 0.0605
+    },
+    {
+      "variable": "vigencia",
+      "importancia_shap": 0.0602
+    },
+    {
+      "variable": "quisieramos",
+      "importancia_shap": 0.0591
+    },
+    {
+      "variable": "nuevos",
+      "importancia_shap": 0.0577
+    }
+  ],
+  "shap_casos_locales": {
+    "REQ_0054": {
+      "texto": "El equipo está muy molesto con la lentitud de la plataforma, necesitamos una solución urgente.",
+      "categoria_real": "Escalamiento",
+      "pred_v3": "Escalamiento",
+      "base_value_logit": -0.1399,
+      "top_contribuciones": [
+        {
+          "token": "necesitamos",
+          "shap": 1.6845
+        },
+        {
+          "token": "revisar",
+          "shap": -0.0776
+        },
+        {
+          "token": "carolina",
+          "shap": 0.0735
+        },
+        {
+          "token": "servicio",
+          "shap": -0.0629
+        },
+        {
+          "token": "vigencia",
+          "shap": 0.0505
+        },
+        {
+          "token": "gerencia",
+          "shap": -0.0498
+        }
+      ]
+    },
+    "REQ_0081": {
+      "texto": "Quisiéramos conocer los valores aproximados para el siguiente trimestre considerando nuevos canales.",
+      "categoria_real": "Solicitud de propuesta",
+      "pred_v3": "Renovación contractual",
+      "base_value_logit": 0.8221,
+      "top_contribuciones": [
+        {
+          "token": "quisieramos",
+          "shap": 1.2005
+        },
+        {
+          "token": "nuevos",
+          "shap": 0.3383
+        },
+        {
+          "token": "vigencia",
+          "shap": -0.0885
+        },
+        {
+          "token": "cotizacion",
+          "shap": 0.0596
+        },
+        {
+          "token": "tenemos",
+          "shap": 0.055
+        },
+        {
+          "token": "requerimos",
+          "shap": 0.0529
+        }
+      ]
+    }
+  },
+  "lime_casos_locales": {
+    "REQ_0054": [
+      [
+        "urgente",
+        0.2553
+      ],
+      [
+        "solución",
+        0.1828
+      ],
+      [
+        "necesitamos",
+        0.1057
+      ],
+      [
+        "molesto",
+        0.0476
+      ],
+      [
+        "equipo",
+        -0.0415
+      ],
+      [
+        "con",
+        -0.0194
+      ]
+    ],
+    "REQ_0081": [
+      [
+        "trimestre",
+        0.2088
+      ],
+      [
+        "Quisiéramos",
+        -0.2023
+      ],
+      [
+        "nuevos",
+        0.151
+      ],
+      [
+        "los",
+        0.081
+      ],
+      [
+        "valores",
+        0.0715
+      ],
+      [
+        "canales",
+        0.0518
+      ]
+    ]
+  },
+  "analisis_contrafactual_REQ_0081": {
+    "original": {
+      "texto": "Quisiéramos conocer los valores aproximados para el siguiente trimestre considerando nuevos canales.",
+      "probs": {
+        "Consulta funcional": 0.0337,
+        "Escalamiento": 0.0171,
+        "Renovación contractual": 0.8259,
+        "Solicitud de propuesta": 0.0453,
+        "Venta cruzada o incremental": 0.078
+      }
+    },
+    "sin_atajo_trimestre": {
+      "texto": "Quisiéramos conocer los valores aproximados considerando nuevos canales.",
+      "probs": {
+        "Consulta funcional": 0.1364,
+        "Escalamiento": 0.0778,
+        "Renovación contractual": 0.241,
+        "Solicitud de propuesta": 0.2771,
+        "Venta cruzada o incremental": 0.2678
+      }
+    },
+    "cambio_cotizacion": {
+      "texto": "Quisiéramos conocer una cotización aproximada para el siguiente trimestre considerando nuevos canales.",
+      "probs": {
+        "Consulta funcional": 0.0269,
+        "Escalamiento": 0.0102,
+        "Renovación contractual": 0.854,
+        "Solicitud de propuesta": 0.0636,
+        "Venta cruzada o incremental": 0.0453
+      }
+    }
+  },
+  "auditoria_equidad_segmentos": {
+    "segmentos": {
+      "Resto (Medianas/Pequeñas)": {
+        "n": 112,
+        "accuracy": 0.8661,
+        "f1_macro": 0.897,
+        "recall_escalamiento": 1.0
+      },
+      "Top-5 (Alto Volumen)": {
+        "n": 38,
+        "accuracy": 0.9211,
+        "f1_macro": 0.9338,
+        "recall_escalamiento": 1.0
+      }
+    },
+    "brecha_f1_macro": 0.0368
+  }
+}
